@@ -1,0 +1,47 @@
+@page
+@model ProductCatalog.Pages.Events.CreateModel
+@{
+    ViewData["Title"] = "Cadastrar Evento";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-3">📅 Cadastrar Evento</h1>
+    <p class="text-muted">Exercício 12 – Integração de Delegates e Eventos em aplicação web</p>
+
+    <form method="post" class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Titulo" class="form-label fw-bold">Título</label>
+            <input asp-for="Titulo" class="form-control" placeholder="Ex: Conferência de TI" />
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Data" class="form-label fw-bold">Data</label>
+            <input asp-for="Data" type="date" class="form-control" />
+            <span asp-validation-for="Data" class="text-danger"></span>
+        </div>
+        <div class="col-md-5">
+            <label asp-for="Local" class="form-label fw-bold">Local</label>
+            <input asp-for="Local" class="form-control" placeholder="Ex: Centro de Convenções SP" />
+            <span asp-validation-for="Local" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Criar Evento</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary ms-2">Voltar</a>
+        </div>
+    </form>
+
+    @if (Model.Submitted)
+    {
+        <div class="alert alert-info mt-4">
+            <h5>✅ Evento criado e registrado via delegate no console!</h5>
+            <ul class="mb-0">
+                <li><strong>Título:</strong> @Model.Titulo</li>
+                <li><strong>Data:</strong> @Model.Data.ToString("dd/MM/yyyy")</li>
+                <li><strong>Local:</strong> @Model.Local</li>
+            </ul>
+            <small class="text-muted mt-2 d-block">
+                O <code>Action&lt;AppEvent&gt;</code> disparou o registro no console do servidor.
+            </small>
+        </div>
+    }
+</div>

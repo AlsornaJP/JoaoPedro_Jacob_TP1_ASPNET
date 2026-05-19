@@ -1,0 +1,38 @@
+@page
+@model ProductCatalog.Pages.AddProductModel
+@{
+    ViewData["Title"] = "Adicionar Produto";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-3">➕ Adicionar Produto</h1>
+    <p class="text-muted">Exercício 10 – Formulário de cadastro de produto</p>
+
+    <form method="post" class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="ProductName" class="form-label fw-bold">Nome do Produto</label>
+            <input asp-for="ProductName" class="form-control" placeholder="Ex: Teclado Mecânico" />
+            <span asp-validation-for="ProductName" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ProductPrice" class="form-label fw-bold">Preço (R$)</label>
+            <input asp-for="ProductPrice" type="number" step="0.01" min="0" class="form-control" placeholder="Ex: 299.90" />
+            <span asp-validation-for="ProductPrice" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-success">Cadastrar</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary ms-2">Voltar</a>
+        </div>
+    </form>
+
+    @if (Model.Submitted)
+    {
+        <div class="alert alert-success mt-4">
+            <h5>✅ Produto recebido com sucesso!</h5>
+            <ul class="mb-0">
+                <li><strong>Nome:</strong> @Model.ProductName</li>
+                <li><strong>Preço:</strong> R$ @Model.ProductPrice.ToString("F2")</li>
+            </ul>
+        </div>
+    }
+</div>

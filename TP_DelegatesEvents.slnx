@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Ex08_12_ProductCatalog/">
+    <Project Path="Ex08_12_ProductCatalog/ProductCatalog/ProductCatalog.csproj" />
+  </Folder>
+  <Project Path="Ex01/Ex01.csproj" />
+  <Project Path="Ex02/Ex02.csproj" />
+  <Project Path="Ex03/Ex03.csproj" />
+  <Project Path="Ex04/Ex04.csproj" />
+  <Project Path="Ex05/Ex05.csproj" />
+  <Project Path="Ex06/Ex06.csproj" />
+  <Project Path="Ex07/Ex07.csproj" />
+  <Project Path="Ex11/Ex11.csproj" />
+</Solution>
